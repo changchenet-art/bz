@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>교육 운영관리 설계서</title>
+<style>
+:root{color-scheme:light;--t1:#40b65a;--t3:#9bd091;--t4:#c1dfac;--t5:#e6f0cb;--on:#2a2a2d;--pat:none}
+:root[data-c=blue]{--t1:#386fb7;--t3:#9ddcf9;--t4:#c7eafb;--t5:#eff9fe;--on:#fff}
+:root[data-c=mono]{--t1:#2a2a2d;--t3:#ccc;--t4:#e6e6e9;--t5:#f5f5f7;--on:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#1a1a1a;font:16px/1.6 Pretendard,"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;letter-spacing:-.3px;word-break:keep-all;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #000;outline-offset:2px}
+.tool{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid #ccc;padding:8px 20px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14px}
+.tool div{display:flex;gap:4px;align-items:center}.tool button{border:1px solid #ccc;background:#fff;border-radius:9px;padding:6px 11px;min-height:40px}.tool [aria-pressed=true]{background:#000;color:#fff;border-color:#000}
+main{max-width:1000px;margin:auto;padding:40px 20px 80px}
+h1{font-size:34px;line-height:1.25;color:#000;margin:0 0 8px}h2{font-size:25px;color:#000;margin:64px 0 8px;padding-top:16px;border-top:2px solid #000}h3{font-size:18px;color:#000;margin:30px 0 8px}
+p{margin:0 0 12px;max-width:44em}.sub{color:#5f5f5f}
+.sum{background:#f5f5f7;border-radius:14px;padding:20px 24px;margin:20px 0}.sum ul{margin:0;padding-left:20px}
+.scroll{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:15px}th{background:#e6e6e9;color:#000;text-align:left;white-space:nowrap}th,td{border:1px solid #ccc;padding:8px 11px;vertical-align:top}td:first-child{font-weight:700;color:#000}
+.flow{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0;padding:0;list-style:none}.flow li{flex:1 1 92px;background:#f5f5f7;border-radius:12px;padding:12px 14px;position:relative;font-size:14.5px}.flow b{display:block;color:#000;font-size:16px}.flow li:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;width:8px;height:8px;border:solid #000;border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+.mx{display:grid;grid-template-columns:72px 1fr 1fr;gap:8px;margin:16px 0}.mx>b{align-self:center;text-align:center;color:#000}.mx div{border:1px solid #ccc;border-radius:12px;padding:14px;font-size:15px}.mx div b{display:block;color:#000}
+.seat{display:flex;height:64px;border-radius:12px;overflow:hidden;margin:14px 0 6px;color:#000;text-align:center;font-size:15px}.seat span{display:grid;place-items:center;line-height:1.25}.seat .a{background:#888;color:#000;flex:14}.seat .b{background:#ccc;flex:6}.seat .c{flex:20;background:repeating-linear-gradient(135deg,#f5f5f7 0 7px,#e6e6e9 7px 14px)}
+/* 화면 예시 */
+.scr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px 26px;margin:20px 0;justify-items:center;align-items:start}
+figure{margin:0;width:100%;max-width:330px}figcaption{font-size:14.5px;margin-top:10px;color:#3a3a3a}figcaption b{color:#000;display:block;font-size:16px}
+.ph{border:1px solid #888;border-radius:26px;overflow:hidden;background:#fff;color:#2a2a2d;font-size:14px;line-height:1.4;height:560px;display:flex;flex-direction:column}
+.pt{background-color:var(--t1);background-image:var(--pat);background-size:var(--ps,72px);color:var(--on)}
+.pt.lt{background-color:var(--t5);background-image:var(--pat);color:#2a2a2d}
+.ph header{padding:18px 16px 14px}.ph header b{font-size:19px;display:block}.in{padding:14px;display:grid;gap:10px;align-content:start;flex:1}
+.fld{border:1px solid #888;border-radius:10px;padding:10px 12px;color:#5f5f5f;background:#fff}.go{background:var(--t1);color:var(--on);font-weight:700;border-radius:10px;padding:12px;text-align:center}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.chips span{border-radius:9px;background:#f5f5f7;padding:6px 0;text-align:center;font-size:13px}.chips b{display:block;font-size:19px}
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tl div{border-radius:11px;padding:9px 11px;border:1px solid #ccc;font-size:13px}.tl b{font-size:16px;display:block}
+.tl .ok{background:var(--t4);border-color:var(--t4)}.tl .no{background:repeating-linear-gradient(135deg,#f5f5f7 0 6px,#e6e6e9 6px 12px);border-color:#e6e6e9}
+.opt{display:flex;justify-content:space-between;align-items:center;border:1px solid #ccc;border-radius:11px;padding:10px 12px}.opt.on{background:var(--t5);border-color:#2a2a2d}.opt i{font-style:normal;background:var(--t4);border-radius:7px;padding:2px 8px;font-size:13px;white-space:nowrap}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:13px}.cal span{padding:5px 0 13px;border-radius:7px;position:relative}.cal .g{background:var(--t4)}.cal .s{background:var(--t1);color:var(--on);font-weight:700}.cal u{position:absolute;left:0;right:0;bottom:1px;font-size:13px;line-height:1;text-decoration:none}
+.wide{max-width:none}.bd{border-radius:20px;padding:26px;font-size:16px}.bd h4{font-size:26px;margin:0 0 16px}.ln{background:#fff;color:#2a2a2d;border-radius:14px;padding:12px 20px;display:grid;grid-template-columns:1.4fr .8fr 1.4fr;gap:14px;align-items:center;margin-top:10px}.ln b{font-size:19px}.ln strong{font-size:46px;line-height:1}.ln small{display:block;color:#5f5f5f;font-size:14px}
+.pats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.pats button{border:1px solid #ccc;background:#fff;border-radius:14px;padding:0 0 12px;overflow:hidden;font-size:15px}.pats button[aria-pressed=true]{outline:3px solid #000}.pats i{display:block;height:130px;margin-bottom:10px;background-color:var(--t1)}
+.src{font-size:14px;color:#3a3a3a;border-top:1px solid #ccc;margin-top:60px;padding-top:14px}.src a{color:#1a1a1a}.src li{margin-bottom:4px}
+@media(max-width:600px){h1{font-size:28px}h2{font-size:22px}.tool{position:static}.mx{grid-template-columns:44px 1fr 1fr}.mx div{padding:10px;font-size:14px}.ln{grid-template-columns:1fr 1fr;padding:12px}.ln>div:first-child{grid-column:1/-1}.flow{flex-direction:column}.flow li{flex:none}.flow li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-10px;transform:rotate(135deg)}.bd{padding:18px}.pats i{height:90px}.st thead{display:none}.st tr{display:block;border:1px solid #ccc;border-radius:10px;margin-bottom:8px;padding:6px}.st td{display:block;border:0;padding:3px 8px}.st td::before{content:attr(data-l);display:block;font-size:13px;font-weight:400;color:#5f5f5f}.st td:empty{display:none}}
+@media print{@page{size:A4;margin:16mm}.tool{display:none}main{padding:0;max-width:none}body{font-size:14px}h2,h3{break-after:avoid}figure,tr,.mx,.flow,.pats,.sum{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.scr{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="tool">
+ <div>화면 색<button data-c="green">초록·환경</button><button data-c="blue">파랑·해양</button><button data-c="mono">무채색</button></div>
+ <div>패턴<button data-p="wave">물결</button><button data-p="leaf">잎</button><button data-p="line">등고선</button></div>
+ <div><button onclick="print()">인쇄·PDF</button></div>
+</div>
+<main>
+<h1>교육 운영관리 시스템 설계서</h1>
+<p class="sub">㈜창체넷 내부 검토용 · 상설 교육시설 1곳 · Cafe24 PHP + MariaDB</p>
+<div class="sum"><ul>
+<li>신청은 <b>엑셀 사전 명단, 현장 QR, 관리자 단체 입력</b> 세 갈래로 받고 한곳에 모읍니다.</li>
+<li>모든 수업은 <b>개인·단체</b>와 <b>일일·지속</b> 두 기준으로 나눕니다.</li>
+<li>출석은 <b>회차 QR</b>을 참여자가 찍는 방식이 기본이고, 담당자가 이름 타일을 눌러 보완합니다.</li>
+<li>대기는 <b>확정 정원의 100%</b>까지 순번을 주고, 노쇼 자리가 나면 순서대로 호출합니다.</li>
+<li>관리 화면은 <b>1인 1계정 로그인</b>이 필수입니다. 담당자에게는 맡은 수업만 보입니다.</li>
+</ul></div>
+<p>상단 버튼으로 화면 예시의 색과 패턴을 바꿔 볼 수 있습니다. 정해야 할 다섯 가지는 <a href="#decide" style="color:#000">Ⅸ장</a>에 있습니다.</p>
+
+<h2>Ⅰ. UI 레퍼런스 조사</h2>
+<p>보내주신 출결톡 화면을 중심으로 출결, 행사 체크인, 대기 호출, 과학관 예약을 살폈습니다.</p>
+<div class="scroll"><table class="st"><thead><tr><th>레퍼런스</th><th>확인한 점</th><th>우리 화면에 적용</th></tr></thead><tbody>
+<tr><td>출결톡<br>(보내주신 화면)</td><td>날짜 이동, 상태별 인원 버튼, 2열 이름 타일로 구성. 전체선택과 요일·반 필터가 있음</td><td>출석 화면의 뼈대로 채택. 타일을 누르면 상태가 바뀜</td></tr>
+<tr><td>출결톡 심사평</td><td>스마트앱어워드 평가에서 정보 배치는 좋은 평을 받았지만 "색이 너무 많다"는 지적이 여러 건</td><td>상태색을 테마색 한 계열로 줄이고, 결석은 빗금 무늬와 글자로 구분</td></tr>
+<tr><td>이벤터스</td><td>개인 QR을 리더기로 찍어 출석. 현장등록은 참가자가 QR로 직접 입력하고 사전·현장을 구분해 집계</td><td>현장 신청 직접 입력, 사전·현장 구분 집계</td></tr>
+<tr><td>온오프믹스</td><td>QR 스캔, 확인용 번호 입력, 관리자 상태 변경 세 가지 출석 방법을 함께 제공</td><td>QR이 안 될 때를 위해 번호 확인과 수동 처리를 함께 둠</td></tr>
+<tr><td>나우웨이팅</td><td>호출, 입장, 없음, 복귀 버튼. 별도 호출 화면(DID)과 미입장 자동 취소 설정</td><td>호출 → 입장 또는 미응답 → 복귀 흐름과 대형 공지판</td></tr>
+<tr><td>국립과천과학관</td><td>개인예약과 단체예약을 분리. 6차시 정규과정 운영. 30분 미사용 시 자동 로그아웃</td><td>개인·단체와 일일·지속 구분, 자동 로그아웃</td></tr>
+<tr><td>국립중앙과학관</td><td>개인 교육과 단체 교육을 구분하고 대기자 접수는 받지 않음</td><td>우리는 대기를 받으므로 순번 안내가 차별점</td></tr>
+</tbody></table></div>
+
+<h2>Ⅱ. 운영 구분</h2>
+<p>신청 주체와 운영 기간을 서로 다른 기준으로 두면 네 가지 조합이 모두 처리됩니다.</p>
+<div class="mx"><span></span><b>일일 (1회)</b><b>지속 (여러 차시)</b>
+<b>개인</b><div><b>개인·일일</b>엑셀 명단 또는 현장 QR로 신청. 회차마다 출석하고 대기를 운영합니다.</div><div><b>개인·지속</b>과정에 한 번 등록하면 모든 차시 명단에 들어갑니다. 차시별 출석과 출석률을 봅니다.</div>
+<b>단체</b><div><b>단체·일일</b>관리자가 날짜를 골라 기관과 인원을 넣습니다. 인솔자 1명이 대표로 출석합니다.</div><div><b>단체·지속</b>관리자가 날짜를 여러 개 고르면 날짜별로 따로 저장됩니다. 날짜마다 인원을 다르게 넣을 수 있습니다.</div></div>
+<h3>단체 입력 항목</h3>
+<p>날짜, 시간, 기관명, 인솔자 이름·연락처, 프로그램, 학년, 예정 인원, 담당자, 비고. 참여자 개인 명단은 받지 않습니다. 단체는 전용 회차를 기본으로 하며, 개인과 함께 듣는 회차면 단체 인원만큼 개인 정원이 줄어듭니다.</p>
+
+<h2>Ⅲ. 신청·대기·출석 규칙</h2>
+<ol class="flow"><li><b>신청</b>엑셀, 현장 QR, 단체 입력</li><li><b>배정</b>확정 또는 대기 번호</li><li><b>출석</b>회차 QR, 수동</li><li><b>대기 호출</b>빈자리만큼 순번대로</li><li><b>수업일지</b>내용, 실제 인원</li><li><b>만족도</b>프로그램별 QR</li><li><b>보고</b>일일, 주간, 월간</li></ol>
+<h3>정원과 대기</h3>
+<div class="seat"><span class="a">사전 14명</span><span class="b">현장 6명</span><span class="c">대기 20명</span></div>
+<p class="sub">확정 정원 20명 예시. 사전·현장 인원은 회차마다 정하고, 대기 비율은 설정에서 바꿉니다.</p>
+<ul>
+<li>처음 말씀하신 1.5배수 대신, 이후 답변인 "확정 인원의 100%"를 기본값으로 잡았습니다.</li>
+<li>출석 마감 전에는 사전 신청자의 자리를 비워 둡니다. 마감하면 남은 자리가 모두 대기자에게 열립니다.</li>
+<li>한 팀 인원이 빈자리보다 많으면 호출되지 않고, 담당자가 다음 팀을 부를지 정합니다.</li>
+<li>공지판에는 번호만 표시하고 이름과 연락처는 넣지 않습니다.</li>
+</ul>
+<h3>QR 네 종류</h3>
+<div class="scroll"><table class="st"><thead><tr><th>QR</th><th>붙이는 곳</th><th>찍으면</th></tr></thead><tbody>
+<tr><td>현장 신청</td><td>출입구</td><td>오늘 회차 선택 → 이름·연락처·인원 입력 → 확정 또는 대기 번호</td></tr>
+<tr><td>회차 출석</td><td>체험실 입구 화면</td><td>연락처 입력 → 본인 신청 확인 → 출석 완료. 수업 시작 전후 정한 시간에만 작동</td></tr>
+<tr><td>내 순번</td><td>대기석</td><td>연락처 입력 → 내 번호와 앞 팀 수</td></tr>
+<tr><td>만족도</td><td>체험실 출구, 프로그램별</td><td>문항 5개와 의견. 이름은 받지 않음</td></tr>
+</tbody></table></div>
+<p>개인마다 QR을 주는 방식은 엑셀 신청자에게 문자를 보내야 쓸 수 있습니다. 그래서 문자 없이도 되는 회차 QR을 기본으로 권합니다. 인쇄물 대신 화면에 띄워 QR을 주기적으로 바꾸면 밖에서 대신 찍는 일을 줄일 수 있습니다.</p>
+
+<h2>Ⅳ. 로그인과 권한</h2>
+<div class="scroll"><table><thead><tr><th>기능</th><th>관리자</th><th>담당자</th><th>방문자</th></tr></thead><tbody id="perm"></tbody></table></div>
+<h3>로그인에 꼭 넣을 것</h3>
+<p>「개인정보의 안전성 확보조치 기준」(제2026-9호) 제5조~제8조에 맞춘 항목입니다.</p>
+<ul><li>담당자마다 계정을 따로 주고 함께 쓰지 않습니다.</li><li>비밀번호는 되돌릴 수 없게 암호화합니다(일방향).</li><li>여러 번 틀리면 잠그고, 오래 쓰지 않으면 자동 로그아웃합니다.</li><li>외부에서 접속할 때는 일회용 비밀번호 등 추가 인증을 씁니다.</li><li>접속기록은 1년 이상, 권한 변경 기록은 3년 이상 보관합니다.</li><li>담당자가 바뀌면 권한을 바로 없앱니다.</li></ul>
+<p>만 14세 미만 어린이의 정보를 받으려면 보호자 동의가 필요합니다(개인정보 보호법 제22조의2). 신청자는 보호자 이름과 연락처로 받고, 어린이는 인원수만 받는 것을 기본으로 합니다.</p>
+
+<h2>Ⅴ. 화면 설계</h2>
+<div class="scr">
+<figure><div class="ph"><div class="pt" style="flex:1;display:grid;place-items:center;text-align:center;padding:20px"><div><b style="font-size:26px;line-height:1.25;display:block">교육 운영관리</b>담당자 로그인</div></div><div class="in" style="flex:none;padding:20px 18px 26px"><div class="fld">아이디</div><div class="fld">비밀번호</div><div class="go">로그인</div><span style="color:#5f5f5f">계정 발급과 비밀번호 초기화는 관리자에게</span></div></div><figcaption><b>로그인</b>관리자와 담당자가 같은 화면으로 들어오고, 권한에 따라 메뉴가 달라집니다.</figcaption></figure>
+<figure><div class="ph"><header class="pt"><b>갯벌 생물 관찰</b>11:00 · 체험실 2 · 개인·일일</header><div class="in"><div style="display:flex;justify-content:space-between;align-items:center"><span>이전</span><b>4월 15일 (수)</b><span>다음</span></div><div class="chips"><span>전체<b>8</b></span><span style="background:var(--t4)">출석<b>4</b></span><span>미확인<b>2</b></span><span>결석<b>2</b></span></div><div class="tl" id="tiles"></div><div class="go">출석 마감, 빈자리 열기</div></div></div><figcaption><b>출석</b>출결톡의 날짜 이동과 이름 타일을 따왔습니다. QR로 찍히면 타일이 바로 채워지고, 눌러서 고칠 수도 있습니다.</figcaption></figure>
+<figure><div class="ph"><header class="pt"><b>단체 신청 입력</b>날짜를 여러 개 고를 수 있습니다</header><div class="in"><div class="cal" id="cal"></div><div class="opt on"><span><b>4월 15일</b> 10:00</span><i>24명</i></div><div class="opt on"><span><b>4월 22일</b> 10:00</span><i>22명</i></div><div class="fld">기관명</div><div class="fld">인솔자 연락처</div><div class="go">2개 날짜 저장</div></div></div><figcaption><b>단체 날짜별 입력</b>관리자 전용입니다. 달력 숫자는 그날 이미 잡힌 단체 수입니다.</figcaption></figure>
+<figure><div class="ph"><header class="pt"><b>현장 신청</b>오늘 들을 수업을 골라 주세요</header><div class="in"><div class="opt"><span><b>13:30</b> 기후변화 실험실</span><i>3자리</i></div><div class="opt on"><span><b>15:00</b> 플라스틱 없는 바다</span><i>대기 접수</i></div><div class="opt"><span><b>16:00</b> 바다거북의 여행</span><i>6자리</i></div><div class="fld">보호자 이름</div><div class="fld">연락처</div><div class="fld">참여 인원</div><div class="go">신청하기</div></div></div><figcaption><b>현장 신청 (방문자)</b>로그인 없이 QR로 엽니다. 신청 전에 남은 자리와 대기 여부를 보여 줍니다.</figcaption></figure>
+<figure><div class="ph"><header class="pt"><b>과정 출석부</b>해양탐구 6차시 · 개인·지속</header><div class="in"><div class="tl" style="grid-template-columns:1fr" id="crs"></div><span style="color:#5f5f5f">채움 출석 · 빗금 결석 · 빈칸 예정</span></div></div><figcaption><b>지속 과정 출석부</b>차시별 출석을 한 줄로 보여 주고 출석률을 계산합니다.</figcaption></figure>
+<figure><div class="ph"><header class="pt"><b>오늘 내 수업</b>강사 B · 4월 15일 (수)</header><div class="in"><div class="opt on"><span><b>10:00</b> 단체 24명<br>해양쓰레기 탐험대</span><i>일지 작성</i></div><div class="opt on"><span><b>11:00</b> 개인 8팀<br>갯벌 생물 관찰</span><i>출석 중</i></div><div class="opt"><span><b>15:00</b> 개인 6팀<br>플라스틱 없는 바다</span><i>접수 중</i></div><div class="go">QR 띄우기</div></div></div><figcaption><b>담당자 첫 화면</b>맡은 수업만 시간순으로 보이고, 지금 할 일이 표시됩니다.</figcaption></figure>
+</div>
+<figure class="wide"><div class="bd pt"><h4>대기 순번 안내</h4><div class="ln"><div><b>갯벌 생물 관찰</b><small>11:00 · 체험실 2</small></div><div><small>지금 입장</small><strong>3</strong></div><div><small>대기 4팀</small><b>4 · 5 · 6 · 7</b></div></div><div class="ln"><div><b>기후변화 실험실</b><small>13:30 · 실험실</small></div><div><small>지금 입장</small><strong>-</strong></div><div><small>대기 2팀</small><b>1 · 2</b></div></div></div><figcaption><b>대기 공지판</b>TV나 태블릿에 띄우는 화면입니다. 멀리서도 번호가 먼저 읽힙니다.</figcaption></figure>
+<p class="sub" style="margin-top:14px">화면 속 프로그램명, 인원, 날짜는 모두 예시입니다.</p>
+<h3>메뉴 구성</h3>
+<div class="scroll"><table class="st"><thead><tr><th>묶음</th><th>메뉴</th><th>하는 일</th></tr></thead><tbody>
+<tr><td>오늘 운영</td><td>오늘 현황, 출석관리, 대기자 출석, 수업일지</td><td>당일 진행. 접수 없이 한 수업도 일지에 직접 입력</td></tr>
+<tr><td>신청</td><td>개인 신청(엑셀 업로드), 단체 신청(날짜별), 지속 과정 등록</td><td>중복·누락 확인 후 등록</td></tr>
+<tr><td>프로그램</td><td>일일 프로그램, 프로그램 정보, 과정 관리</td><td>날짜별 회차, 정원, 담당자, 장소</td></tr>
+<tr><td>보고·실적</td><td>일일·주간·월간 보고, 실적 누적, 설문 결과</td><td>자동 집계, 엑셀 저장, 인쇄</td></tr>
+<tr><td>관리</td><td>담당자 계정, 구글시트 누적, QR 안내물, 설정</td><td>관리자만</td></tr>
+</tbody></table></div>
+
+<h2>Ⅵ. 색과 패턴</h2>
+<p>패턴은 로그인, 화면 머리띠, 대기 공지판, QR 안내물에만 씁니다. 표와 입력칸에는 넣지 않아 글자가 묻히지 않습니다. 아래를 누르면 위 화면에 바로 적용됩니다.</p>
+<div class="pats" id="pats"><button data-p="wave"><i></i><b>물결</b><br>해양교육</button><button data-p="leaf"><i></i><b>잎</b><br>환경교육</button><button data-p="line"><i></i><b>등고선</b><br>바다와 땅을 함께</button></div>
+<p style="margin-top:16px">글자는 검정·회색을 기본으로 하고 테마색은 면에만 씁니다. 출석은 채움, 미확인은 흰 면, 결석은 빗금이라 색을 구분하기 어려운 사람도 알아볼 수 있습니다.</p>
+
+<h2>Ⅶ. 데이터와 구글시트</h2>
+<div class="scroll"><table class="st"><thead><tr><th>표</th><th>담는 내용</th><th>연결</th></tr></thead><tbody>
+<tr><td>users</td><td>계정, 역할, 잠금 상태</td><td></td></tr>
+<tr><td>programs</td><td>프로그램명, 대상, 시간, 기본 정원</td><td></td></tr>
+<tr><td>courses</td><td>지속 과정, 총 차시, 기간</td><td>programs</td></tr>
+<tr><td>sessions</td><td>날짜, 시간, 장소, 사전·현장 정원, 마감 여부</td><td>programs, courses, users(담당)</td></tr>
+<tr><td>group_orgs</td><td>기관명, 인솔자, 연락처</td><td></td></tr>
+<tr><td>applications</td><td>개인·단체, 사전·현장, 인원, 상태, 대기 번호</td><td>sessions 또는 courses, group_orgs</td></tr>
+<tr><td>attendance</td><td>차시별 출석, 실제 인원, 처리 방법(QR·수동)</td><td>applications, sessions</td></tr>
+<tr><td>class_logs</td><td>수업 내용, 실제 인원, 특이사항</td><td>sessions</td></tr>
+<tr><td>surveys</td><td>문항 점수, 의견</td><td>programs, sessions</td></tr>
+<tr><td>sync_queue</td><td>시트로 보낼 변경분, 성공 여부</td><td></td></tr>
+<tr><td>audit_logs</td><td>접속, 수정, 엑셀 저장, 권한 변경</td><td>users</td></tr>
+</tbody></table></div>
+<p>원본은 서버 DB에 두고, 바뀐 내용만 모아 구글시트에 한꺼번에 보냅니다. 구글시트 쓰기는 프로젝트당 분당 300회, 사용자당 분당 60회로 제한되기 때문입니다. 실패한 건은 남겨 두었다가 다시 보냅니다. 시트 탭은 신청, 단체, 출석, 대기, 수업일지, 만족도, 실적누적 일곱 개입니다. 이름과 연락처는 가려서 보냅니다.</p>
+
+<h2>Ⅷ. 보고서와 개발 순서</h2>
+<div class="scroll"><table class="st"><thead><tr><th>보고</th><th>내용</th></tr></thead><tbody>
+<tr><td>일일</td><td>회차별 신청·출석·결석·대기 입장, 수업 내용, 특이사항, 만족도</td></tr>
+<tr><td>주간</td><td>날짜별·프로그램별 합계, 개인·단체 구분, 특이사항</td></tr>
+<tr><td>월간</td><td>주별·프로그램별 합계, 일일·지속 구분, 과정 출석률, 만족도 평균</td></tr>
+<tr><td>실적 누적</td><td>월별·프로그램별·기관별 누적, 엑셀 저장</td></tr>
+</tbody></table></div>
+<p>보고서는 무채색 A4 서식으로 하고, 하단에 출처와 원본 시트 링크를 넣습니다.</p>
+<ol class="flow"><li><b>1단계</b>설계 확정</li><li><b>2단계</b>화면 시안 확정</li><li><b>3단계</b>로그인, DB, 신청·출석·대기</li><li><b>4단계</b>일지, 만족도, 보고서</li><li><b>5단계</b>구글시트 연결, 현장 시험</li></ol>
+
+<h2 id="decide">Ⅸ. 정해 주실 것</h2>
+<div class="scroll"><table class="st"><thead><tr><th>항목</th><th>추천</th><th>다른 선택</th></tr></thead><tbody>
+<tr><td>1. 색</td><td>시설 주제에 맞춰 해양이면 파랑, 환경이면 초록</td><td>무채색</td></tr>
+<tr><td>2. 패턴</td><td>파랑이면 물결, 초록이면 잎</td><td>등고선</td></tr>
+<tr><td>3. QR 출석</td><td>회차 QR을 참여자가 찍음. 문자 비용이 없음</td><td>개인 QR을 문자로 보내고 담당자가 스캔</td></tr>
+<tr><td>4. 단체 회차</td><td>단체 전용 회차</td><td>개인과 함께 운영</td></tr>
+<tr><td>5. 대기 호출</td><td>공지판과 내 순번 화면으로만 안내</td><td>문자·알림톡 추가(발송 비용 발생)</td></tr>
+</tbody></table></div>
+<p>개발 전에 시설명, 접속 주소, 실제 프로그램 목록, 지금 쓰는 신청자 엑셀 양식도 필요합니다. 이용 중인 Cafe24 상품이 예약 작업을 지원하는지도 확인해야 합니다. 구글시트 자동 전송에 쓰입니다.</p>
+
+<div class="src"><b>출처 및 원본 링크</b> (2026. 12. 26. 확인)<ul>
+<li>출결톡: <a href="https://play.google.com/store/apps/details?hl=ko&id=com.bhsoft.inouttalk">Google Play</a>, <a href="https://www.i-award.or.kr/Smart/Assess/FinalCandidateView_Pre.aspx?REG_SEQNO=7890">스마트앱어워드 2018 심사평</a>, 화면 캡처는 의뢰자 제공(네이버 블로그 게시물)</li>
+<li>이벤터스: <a href="https://blog.event-us.kr/event-staff-guide">행사 스태프 운영 가이드</a>, <a href="https://blog.event-us.kr/use-case-dcamp-qr-checkin">QR체크인 사례</a></li>
+<li>온오프믹스: <a href="https://corp.onoffmix.com/dfa0f0f3-ff9e-4e31-8ae4-d11f04717b17">이벤트 관리 방법</a></li>
+<li>나우웨이팅: <a href="https://help-placen.oopy.io/now-basicguide-04">기본 사용 방법</a>, <a href="https://help-placen.oopy.io/now-didguide-03">호출화면 설정</a>, <a href="https://help-placen.oopy.io/notice-002">자동 취소 기능 안내</a></li>
+<li>국립과천과학관: <a href="https://www.sciencecenter.go.kr/edu/user/bbs/noticeView.do?idx=141">2026 봄학기 개인 교육과정</a>, <a href="https://www.sciencecenter.go.kr/edu/user/bbs/noticeView.do?idx=95">2025 단체 신청 안내</a>, <a href="https://www.sciencecenter.go.kr/edu/user/bbs/noticeView.do?idx=100">신청 방법</a></li>
+<li>국립중앙과학관: <a href="https://www.science.go.kr/mps/cntnts/1171/moveCntnts.do">교육 안내</a></li>
+<li>국가법령정보센터: <a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000281400">개인정보의 안전성 확보조치 기준 제2026-9호</a>, <a href="https://www.law.go.kr/법령/개인정보보호법">개인정보 보호법</a></li>
+<li>Google: <a href="https://developers.google.com/workspace/sheets/api/limits">Sheets API 사용 한도</a></li></ul></div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=document.documentElement;
+$('#perm').innerHTML=[['프로그램·회차·정원 설정','가능','보기'],['엑셀 업로드, 개인 신청 수정','가능','맡은 수업'],['단체 날짜별 입력','가능','보기'],['출석, 대기 호출','가능','맡은 수업'],['수업일지 작성','가능','맡은 수업'],['일일·주간·월간 보고','전체','맡은 수업'],['연락처 전체 보기, 엑셀 저장','가능','불가'],['계정·구글시트·설정','가능','불가'],['현장 신청, 내 순번, 회차 QR 출석, 만족도','-','-','로그인 없이']].map(r=>`<tr>${[0,1,2,3].map(i=>`<td>${r[i]||'-'}</td>`).join('')}</tr>`).join('');
+$('#tiles').innerHTML=[['김○늘','2명','10:52 QR','ok'],['이○다','1명','10:54 QR','ok'],['박○리','3명','미확인',''],['최○람','2명','결석','no'],['정○온','2명','10:55 수동','ok'],['강○결','1명','미확인',''],['조○봄','2명','10:57 QR','ok'],['윤○래','1명','결석','no']].map(t=>`<div class="${t[3]}"><b>${t[0]}</b>${t[1]} · ${t[2]}</div>`).join('');
+$('#cal').innerHTML=[...'일월화수목금토'].map(d=>`<span style="padding:0">${d}</span>`).join('')+Array.from({length:21},(_,i)=>{const d=i+5,g={8:1,10:2,17:1,24:1}[d],s=d===15||d===22;return`<span class="${s?'s':g?'g':''}">${d}${g?`<u>${g}</u>`:''}</span>`}).join('');
+$('#crs').innerHTML=[['김○늘','111100','100%'],['이○다','101100','75%'],['박○리','111000','75%'],['최○람','110100','75%'],['정○온','111100','100%']].map(([n,a,p])=>`<div><b style="display:flex;justify-content:space-between">${n}<span>${p}</span></b><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px;border:0;padding:6px 0 0">${[...a].map((x,i)=>`<div class="${i>3?'':x==='1'?'ok':'no'}" style="padding:4px 0;text-align:center;border-radius:6px">${i+1}</div>`).join('')}</div></div>`).join('');
+const P={wave:['<path d="M0 14q12-14 24 0t24 0 24 0M0 38q12-14 24 0t24 0 24 0M0 62q12-14 24 0t24 0 24 0"/>',72,72],
+ leaf:['<path d="M20 44C8 32 10 16 30 8c8 20 2 34-10 36zM20 44C22 32 25 22 30 8M62 86c-14-8-16-24 0-38 14 16 12 30 0 38zM62 86V48M72 28c4-8 12-10 20-8-2 10-10 14-20 8z"/>',96,96],
+ line:['<path d="M0 30C20 10 40 50 60 30S100 10 120 30M0 50C20 30 40 70 60 50S100 30 120 50M0 70c20-20 40 10 60 0s40-20 60 0M0 90c20-10 40 14 60 0s40-10 60 0M0 110c20-6 40 10 60 0s40-6 60 0M0 10C20-6 40 26 60 10S100-6 120 10"/>',120,120]};
+const url=(k,c)=>{const[p,w,h]=P[k];return`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><g fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round">${p}</g></svg>`)}")`};
+let S={c:'blue',p:'wave'};
+function set(){R.dataset.c=S.c;const c={green:'#74c276',blue:'#518dcb',mono:'#3a3a3a'}[S.c];R.style.setProperty('--pat',url(S.p,c));R.style.setProperty('--ps',P[S.p][1]+'px');$$('#pats button').forEach(b=>{b.firstChild.style.backgroundImage=url(b.dataset.p,c)});$$('[data-c]').forEach(b=>b.tagName==='BUTTON'&&b.setAttribute('aria-pressed',String(b.dataset.c===S.c)));$$('button[data-p]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===S.p)))}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.c)S.c=b.dataset.c;else if(b?.dataset.p)S.p=b.dataset.p;else return;set()});
+$$('table.st').forEach(t=>{const h=[...t.tHead.rows[0].cells].map(x=>x.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]))});
+set();
+}
+</script>
+</body></html>

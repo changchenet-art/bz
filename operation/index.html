@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>교육 운영관리 시스템</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top np">
+  <b>교육 운영관리</b>
+  <div class="seg" id="mode">
+    <button data-go="today">관리자</button><button data-go="apply">방문자 화면</button><button data-go="board">대기 공지판</button>
+  </div>
+  <div class="sw">테마색
+    <button data-c="green" aria-label="초록(환경)" title="초록(환경)"><i style="background:#40b65a"></i></button>
+    <button data-c="blue" aria-label="파랑(해양)" title="파랑(해양)"><i style="background:#386fb7"></i></button>
+    <button data-c="mono" aria-label="무채색" title="무채색"><i style="background:#2a2a2d"></i></button>
+  </div>
+</header>
+<div id="root"></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="lib/xlsx.full.min.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
