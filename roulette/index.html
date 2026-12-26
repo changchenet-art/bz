@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>너야 너 · 이름·미션 룰렛</title>
+<meta name="claude:search" content="술자리·워크숍·행사용 이름 뽑기 룰렛과 미션(벌칙) 룰렛 게임. 진행자가 이름, 미션, 행사 문구를 그때그때 바꿔 쓰고 룰렛을 돌리면 당첨자가 나와 미션을 수행한다. 밝은 배경에 큰 글씨, 효과음, 참가자용 보기 전용 화면.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&display=swap');
 :root{
@@ -217,7 +218,7 @@ body.viewer #joinOverlay{display:flex}
     <div class="lbl">참가자 접속 링크 (단톡방에 올려 주세요)</div>
     <div id="linkUrl"></div>
     <button class="btn ghost" onclick="copyLink()">링크 복사</button>
-    <button class="btn ghost" onclick="openViewerWindow()">새 창으로 참가자 화면 열기</button>
+    <button class="btn ghost" id="winOpen" onclick="openViewerWindow()">새 창으로 참가자 화면 열기</button>
     <button class="btn ghost" onclick="toViewerMode()">이 기기를 참가자 화면으로</button>
     <div id="liveStatus"></div>
   </div>
@@ -497,6 +498,7 @@ function setStatus(t){ SYNC.status=t; ['liveStatus','liveStatusV'].forEach(id=>{
 async function initSync(){
   const H=new URLSearchParams(location.hash.slice(1)), okCh=c=>/^[\w-]{6,64}$/.test(c||'');
   if(window.claude?.use){ // claude.ai 안: 만든 사람만 진행자
+    document.getElementById('winOpen').style.display='none'; // 여기서는 새 창이 막힘
     let u=null,rm=null; try{ u=await claude.use('user'); }catch(e){} try{ rm=await claude.use('room'); }catch(e){}
     try{ isHost=!!(u&&await u.isOwner()); }catch(e){ isHost=false; } if(ss.get('viewer')==='1') isHost=false;
     SYNC.room=rm; SYNC.transport=rm?'room':'none';
@@ -789,7 +791,7 @@ let pressT; document.querySelector('#s-title h1').addEventListener('touchstart',
 /* ================= 초기화 ================= */
 document.getElementById('muteBtn').textContent=S.muted?'소리 OFF':'소리 ON';
 updateTitle(); buildNameWheel();
-addEventListener('hashchange',()=>location.reload());
+addEventListener('hashchange',()=>{ if(!window.claude?.use) location.reload(); });
 initSync();
 </script>
 </body>
